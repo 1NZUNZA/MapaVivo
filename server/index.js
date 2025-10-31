@@ -17,7 +17,6 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-// GET api — puntos reales 
 app.get('/api/gbif', async (req, res) => {
   try {
     const speciesKey = (req.query.speciesKey || '5219426').toString(); // Panthera onca

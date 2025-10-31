@@ -14,7 +14,6 @@ export default function App() {
   const handleClick = async () => {
     setLoading(true);
     try {
-      // Llenamos la tarjeta sin depender del backend
       setInfo({
         title: 'Panthera onca',
         extract:
@@ -23,7 +22,6 @@ export default function App() {
         thumbnail: null,
       });
 
-      // Pedimos puntos reales a tu API (GBIF)
       const r = await fetch(
         `${API_BASE}/api/gbif?speciesKey=5219426&country=MX&limit=200&years=2015,2025`
       );
