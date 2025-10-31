@@ -17,46 +17,7 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-// Raíz opcional
-app.get('/', (_req, res) => {
-  res.send('Mapa Vivo API. Endpoints: /api/protected-areas, /api/species-info?name=..., /api/gbif');
-});
-
-/** GET /api/protected-areas — dataset local */
-app.get('/api/protected-areas', (_req, res) => {
-  try {
-    const filePath = path.join(__dirname, 'areas.json');
-    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-    res.json({ ok: true, data });
-  } catch (err) {
-    res.status(500).json({ ok: false, error: 'No se pudo leer areas.json' });
-  }
-});
-
-/** GET /api/species-info?name=jaguar — Wikipedia ES */
-app.get('/api/species-info', async (req, res) => {
-  const name  = (req.query.name || 'jaguar').toString();
-  const title = encodeURIComponent(name.charAt(0).toUpperCase() + name.slice(1));
-  const url   = `https://es.wikipedia.org/api/rest_v1/page/summary/${title}`;
-  try {
-    const r = await fetch(url, { headers: { accept: 'application/json' } });
-    if (!r.ok) throw new Error(`Wikipedia respondió ${r.status}`);
-    const json = await r.json();
-    res.json({
-      ok: true,
-      data: {
-        title: json.title,
-        extract: json.extract,
-        thumbnail: json.thumbnail?.source || null,
-        content_urls: json.content_urls?.desktop?.page || null
-      }
-    });
-  } catch (err) {
-    res.status(500).json({ ok: false, error: err.message });
-  }
-});
-
-/** GET api — puntos reales */
+// GET api — puntos reales 
 app.get('/api/gbif', async (req, res) => {
   try {
     const speciesKey = (req.query.speciesKey || '5219426').toString(); // Panthera onca

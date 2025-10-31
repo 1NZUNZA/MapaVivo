@@ -30,10 +30,10 @@ export default function App() {
 
   return (
     <div className="app">
-      {/* Panel izquierdo ahora muestra la info del jaguar */}
+      {/* Panel izquierdo que muestra la info del jaguar */}
       <InfoPanel info={info} />
 
-      {/* Área principal: solo mapa y botón inicial */}
+      {/* Área principal, solo mapa y botón inicial */}
       <main className="main">
         {info && <MapView points={points} />}
         {!info && <HeroButton onClick={handleClick} loading={loading} />}

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef } from "react";
 import { MapContainer, TileLayer, CircleMarker, LayerGroup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
-/* Ajusta la vista a los puntos cuando cambian */
 function FitToPoints({ points }) {
   const map = useMap();
   useEffect(() => {
